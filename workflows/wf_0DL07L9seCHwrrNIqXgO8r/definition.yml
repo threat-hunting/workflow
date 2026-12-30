@@ -1,0 +1,44 @@
+version: 1
+type: workflow
+id: wf_0DL07L9seCHwrrNIqXgO8r
+alias: b17c-ai-ad-identity-verification
+webhook:
+  methods:
+  - POST
+  - GET
+  status: online
+  include_headers: true
+case_trigger:
+  status: online
+  event_types:
+  - case_closed
+  - priority_changed
+  - comment_reply_created
+  tag_filters: []
+definition:
+  title: B17C AI AD Identity Verification
+  description: Read-only synthetic AD identity lookup with AI field selection; no
+    external writes.
+  entrypoint:
+    expects: {}
+  actions:
+  - ref: ad_get_attributes
+    description: ''
+    action: integrations.soclib.ad.get_attributes
+    args:
+      attributes: sAMAccountName;userPrincipalName;department
+      principals: sp-agentic-os@iam.securepath.local
+      attribute_preset: security
+    depends_on: []
+    retry_policy:
+      max_attempts: 1
+      timeout: 300
+    start_delay: 0.0
+    join_strategy: all
+    mask_output: false
+    unsafe_disable_secret_error_withholding: false
+  config:
+    environment: default
+    timeout: 0.0
+  triggers: []
+  returns: {}
