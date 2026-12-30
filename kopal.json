@@ -1,0 +1,15 @@
+{
+  "resources": {
+    "agent_presets": "agent_presets/",
+    "case_dropdowns": "case_dropdowns/",
+    "case_durations": "case_durations/",
+    "case_fields": "case_fields/",
+    "case_tags": "case_tags/",
+    "secret_metadata": "secret_metadata/",
+    "skills": "skills/",
+    "tables": "tables/",
+    "variables": "variables/",
+    "workflows": "workflows/"
+  },
+  "version": 2
+}
